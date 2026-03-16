@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Naseem Kitchen – Recipes, Stories & Soul</title>
+  <meta name="description" content="Search any dish for a full recipe, rich history, and top YouTube tutorials – completely free."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🫕</text></svg>"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ANIMATED FOOD BACKGROUND -->
+  <div class="bg-stage" id="bgStage">
+    <div class="bg-overlay"></div>
+    <!-- slides injected by JS -->
+  </div>
+
+  <!-- FLOATING FOOD EMOJIS -->
+  <div class="floaties" id="floaties" aria-hidden="true"></div>
+
+  <!-- HERO HEADER -->
+  <header class="header" id="heroHeader">
+    <div class="header-inner">
+      <p class="header-eyebrow">✦ A culinary journey ✦</p>
+      <h1 class="header-title">Naseem <em>Kitchen</em></h1>
+      <p class="header-subtitle">Recipes · Stories · Soul of every dish</p>
+
+      <!-- SEARCH BAR -->
+      <div class="search-wrap">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </span>
+          <input type="text" id="searchInput" placeholder="Search a dish… Biryani, Pasta, Tagine" autocomplete="off"/>
+          <button class="search-btn" id="searchBtn" onclick="doSearch()">Discover</button>
+        </div>
+      </div>
+
+      <!-- CHIPS -->
+      <div class="chips" role="list">
+        <button class="chip" onclick="quickSearch('Chicken Biryani')">🍛 Biryani</button>
+        <button class="chip" onclick="quickSearch('Hummus')">🫘 Hummus</button>
+        <button class="chip" onclick="quickSearch('Butter Chicken')">🍗 Butter Chicken</button>
+        <button class="chip" onclick="quickSearch('Baklava')">🍮 Baklava</button>
+        <button class="chip" onclick="quickSearch('Shakshuka')">🍳 Shakshuka</button>
+        <button class="chip" onclick="quickSearch('Pad Thai')">🍜 Pad Thai</button>
+        <button class="chip" onclick="quickSearch('Sushi')">🍣 Sushi</button>
+        <button class="chip" onclick="quickSearch('Moussaka')">🥘 Moussaka</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main" id="mainContent">
+
+    <div class="state-welcome" id="welcomeState">
+      <div class="welcome-grid" id="welcomeGrid">
+        <!-- featured dish cards injected by JS -->
+      </div>
+    </div>
+
+    <div class="state-loading hidden" id="loadingState">
+      <div class="loader-ring"></div>
+      <p id="loadingMsg">Gathering ingredients…</p>
+    </div>
+
+    <div class="state-error hidden" id="errorState">
+      <div class="error-icon">🍽️</div>
+      <h3>Hmm, we couldn't find that dish</h3>
+      <p id="errorText">Try a different name or pick one of the suggestions above.</p>
+    </div>
+
+    <div class="results hidden" id="resultsState"></div>
+
+  </main>
+
+  <!-- VIDEO PLAYER OVERLAY -->
+  <div class="player-overlay hidden" id="playerOverlay">
+    <div class="player-modal">
+      <div class="player-header">
+        <span id="playerTitle">Now playing</span>
+        <button class="close-btn" onclick="closePlayer()" aria-label="Close">✕</button>
+      </div>
+      <div class="player-frame">
+        <iframe id="playerIframe" allowfullscreen allow="autoplay; encrypted-media" title="Recipe video"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
